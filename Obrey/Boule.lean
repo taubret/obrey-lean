@@ -1,21 +1,49 @@
+/-
+Copyright (c) 2026 Titouan Aubret. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Titouan Aubret
+-/
 import Mathlib
 
-/-- L'espace à 3 dimensions, avec sa distance usuelle -/
+/-!
+# Réunion des copies isométriques d'une courbe
+
+Dans l'espace euclidien de dimension 3, on considère une courbe continue `γ`
+définie sur `[a, b]`, qui part de l'origine, atteint la distance `R` et ne la
+dépasse jamais. On montre que la réunion de ses images par toutes les isométries
+linéaires de l'espace est exactement la boule fermée de rayon `R`.
+
+C'est le résultat géométrique du dossier Obrey sur la courbe en huit :
+toute courbe de ce type, par exemple le huit `u ↦ R (sin u, sin u cos u, 0)`,
+engendre la boule.
+
+## Résultat principal
+
+* `union_copies_boule` : la réunion des copies est la boule fermée de rayon `R`.
+
+## Idée de la preuve
+
+* Une isométrie conserve la norme, donc chaque copie reste dans la boule.
+* Pour un point `p` de la boule, le théorème des valeurs intermédiaires donne
+  un paramètre `u` avec `‖γ u‖ = ‖p‖` ; une réflexion échange alors `γ u` et `p`.
+-/
+
+/-- L'espace euclidien de dimension 3. -/
 abbrev E := EuclideanSpace ℝ (Fin 3)
 
-/-- Une rotation conserve la distance à l'origine -/
+/-- Une isométrie linéaire conserve la distance à l'origine. -/
 example (Q : E ≃ₗᵢ[ℝ] E) (x : E) : ‖Q x‖ = ‖x‖ := by
   exact Q.norm_map x
 
-/-- Donc : si un point est dans la boule de rayon R,
-    son image par rotation y est aussi -/
+/-- L'image par une isométrie d'un point de la boule de rayon `R` reste dans cette boule. -/
 example (Q : E ≃ₗᵢ[ℝ] E) (x : E) (R : ℝ) (h : ‖x‖ ≤ R) :
     Q x ∈ Metric.closedBall (0 : E) R := by
   rw [mem_closedBall_zero_iff, Q.norm_map]
   exact h
-/-- Théorème de la boule : si une courbe continue part de l'origine,
-    atteint la distance R et ne la dépasse jamais, alors la réunion
-    de toutes ses copies tournées est exactement la boule de rayon R. -/
+
+/-- **Théorème de la boule.** Si une courbe continue part de l'origine, atteint la
+distance `R` et ne la dépasse jamais, alors la réunion de ses images par toutes les
+isométries linéaires de l'espace est exactement la boule fermée de rayon `R`. -/
 theorem union_copies_boule (γ : ℝ → E) (a b R : ℝ) (hab : a ≤ b)
     (hγ : ContinuousOn γ (Set.Icc a b))
     (ha : γ a = 0) (hb : ‖γ b‖ = R)
@@ -25,7 +53,7 @@ theorem union_copies_boule (γ : ℝ → E) (a b R : ℝ) (hab : a ≤ b)
   ext p
   rw [Set.mem_iUnion, mem_closedBall_zero_iff]
   constructor
-  · -- Sens 1 : chaque copie tournée reste dans la boule
+  · -- Sens 1 : chaque copie reste dans la boule
     rintro ⟨Q, x, ⟨u, hu, rfl⟩, rfl⟩
     rw [Q.norm_map]
     exact hR u hu
