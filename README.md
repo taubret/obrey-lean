@@ -37,7 +37,15 @@ Dans [`Obrey/Seuil.lean`](Obrey/Seuil.lean), avec `A = 1` :
 - `identite_seuil` : l'identité polynomiale de la note « Seuils et démonstrations » (éq. 12) ;
 - `disque_dans_lobe` : le bord du lobe droit reste à distance au moins 11/27 du point (16/27, 0) ;
 - `contacts` : cette distance vaut exactement 11/27 en x = 1 et x = 1/3 ;
-- `aucun_disque_plus_grand` : aucun disque centré sur l'axe ne peut avoir un rayon plus grand.
+- `aucun_disque_plus_grand` : aucun disque centré sur l'axe ne peut avoir un rayon plus grand ;
+- `seuil_onze_vingt_septiemes` : **théorème complet**. Les disques de rayon constant `R`
+  centrés sur le huit `y² = x²(1 - x²)` recouvrent les deux lobes `b² ≤ a²(1 - a²)`
+  si et seulement si `R ≥ 11/27`.
+
+La preuve de couverture n'utilise pas l'argument de convexité de la note. Elle montre
+directement que, pour tout point d'un lobe, l'un de quatre points du huit est à distance
+au plus 11/27 : le point du bord à la verticale, le croisement, la pointe ou le point de
+contact (1/3, 2√2/9).
 
 ## Idée de la preuve
 
@@ -62,9 +70,8 @@ La commande se termine par `Build completed successfully`.
 
 ## Limites
 
-- Seuil 11/27 : le passage d'un disque quelconque à un disque centré sur l'axe
-  (argument de convexité et de symétrie) et le lien avec la réunion des boules
-  ne sont pas encore formalisés.
+- Le seuil 11/27 est démontré pour la section plane centrale. Le passage au volume en 3D
+  (rétraction de la note) n'est pas formalisé.
 - Le résultat est un théorème de géométrie. Il ne dit rien de l'interprétation physique
   du dossier Obrey.
 
