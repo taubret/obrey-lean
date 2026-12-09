@@ -20,6 +20,25 @@ La courbe en huit `u ↦ R (sin u, sin u cos u, 0)` du dossier Obrey en est un c
 
 Énoncé Lean : `union_copies_boule`, dans [`Obrey/Boule.lean`](Obrey/Boule.lean).
 
+### Version rotations (SO(3))
+
+Le même résultat reste vrai avec les seules **rotations**, c'est-à-dire les isométries
+linéaires de déterminant 1. Il n'y a besoin d'aucun miroir.
+Énoncé Lean : `ObreyRotations.union_rotations_boule`, dans [`Obrey/Rotations.lean`](Obrey/Rotations.lean).
+
+Idée : une réflexion envoie `γ(u)` sur `p` mais a pour déterminant -1. On la compose avec
+une seconde réflexion par rapport à un plan contenant `p`, qui laisse `p` en place.
+Le produit a pour déterminant (-1) × (-1) = 1.
+
+### Seuil exact 11/27 à rayon constant
+
+Dans [`Obrey/Seuil.lean`](Obrey/Seuil.lean), avec `A = 1` :
+
+- `identite_seuil` : l'identité polynomiale de la note « Seuils et démonstrations » (éq. 12) ;
+- `disque_dans_lobe` : le bord du lobe droit reste à distance au moins 11/27 du point (16/27, 0) ;
+- `contacts` : cette distance vaut exactement 11/27 en x = 1 et x = 1/3 ;
+- `aucun_disque_plus_grand` : aucun disque centré sur l'axe ne peut avoir un rayon plus grand.
+
 ## Idée de la preuve
 
 1. Une isométrie conserve la norme : chaque copie de la courbe reste dans la boule.
@@ -43,8 +62,9 @@ La commande se termine par `Build completed successfully`.
 
 ## Limites
 
-- La preuve utilise toutes les isométries linéaires, donc aussi les réflexions.
-  La version restreinte aux rotations (groupe SO(3)) reste à formaliser.
+- Seuil 11/27 : le passage d'un disque quelconque à un disque centré sur l'axe
+  (argument de convexité et de symétrie) et le lien avec la réunion des boules
+  ne sont pas encore formalisés.
 - Le résultat est un théorème de géométrie. Il ne dit rien de l'interprétation physique
   du dossier Obrey.
 
