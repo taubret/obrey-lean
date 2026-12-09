@@ -52,7 +52,12 @@ contact (1/3, 2√2/9).
 Dans [`Obrey/Phase90.lean`](Obrey/Phase90.lean) : à phase 90°, le rayon vaut `ρ (1 - x)/2`
 au point `(x, y)` du huit. Le théorème `ObreyPhase90.seuil_phase90` montre que les disques
 recouvrent les deux lobes **si et seulement si ρ ≥ 2**. Pour ρ < 2, le point `(1 - (2 - ρ)/16, 0)`
-du lobe droit reste libre. Le premier seuil r∗ ≃ 0,5196 (lobe gauche) n'est pas encore formalisé.
+du lobe droit reste libre. 
+Dans [`Obrey/LobeGauche.lean`](Obrey/LobeGauche.lean), `ObreyLobeGauche.seuil_lobe_gauche` :
+il existe une racine r∗ de `P(r) = r⁵ + 2r⁴ + 180r³ - 792r² + 1040r - 352` dans (0,519 ; 0,520)
+telle que, pour ρ < r∗, le point `(r∗ - 1, 0)` du lobe gauche reste libre. Le certificat
+d'élimination de la note (relations de contact ⇒ P(r) = 0) est vérifié.
+La suffisance (lobe gauche comblé pour ρ ≥ r∗) n'est pas encore formalisée.
 
 ## Idée de la preuve
 
