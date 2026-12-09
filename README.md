@@ -57,7 +57,8 @@ Dans [`Obrey/LobeGauche.lean`](Obrey/LobeGauche.lean), `ObreyLobeGauche.seuil_lo
 il existe une racine r∗ de `P(r) = r⁵ + 2r⁴ + 180r³ - 792r² + 1040r - 352` dans (0,519 ; 0,520)
 telle que, pour ρ < r∗, le point `(r∗ - 1, 0)` du lobe gauche reste libre. Le certificat
 d'élimination de la note (relations de contact ⇒ P(r) = 0) est vérifié.
-La suffisance (lobe gauche comblé pour ρ ≥ r∗) n'est pas encore formalisée.
+Le théorème complet `ObreyLobeGauche.seuil_lobe_gauche_complet` montre que le lobe gauche
+est comblé **si et seulement si ρ ≥ r∗**.
 
 ## Idée de la preuve
 
