@@ -60,6 +60,17 @@ d'élimination de la note (relations de contact ⇒ P(r) = 0) est vérifié.
 Le théorème complet `ObreyLobeGauche.seuil_lobe_gauche_complet` montre que le lobe gauche
 est comblé **si et seulement si ρ ≥ r∗**.
 
+### Boule pulsante à phase nulle : 0,7576 < ρ₀ ≤ 0,7577
+
+Dans [`Obrey/Phase0.lean`](Obrey/Phase0.lean), `ObreyPhase0.seuil_phase0` : à phase nulle
+(rayon `ρ (1 + cos u)/2`), les deux lobes sont comblés pour ρ ≥ 0,7577, et un point du lobe
+droit reste libre pour ρ ≤ 0,7576. La note estimait ρ₀ ≃ 0,757666 sans certifier que c'était
+le seuil global ; l'encadrement est maintenant démontré.
+
+- Point libre : certificat de positivité par somme de carrés, à coefficients rationnels exacts.
+- Couverture : 302 cases rectangulaires, chacune contenue dans un disque centré en un point
+  rationnel du huit.
+
 ## Idée de la preuve
 
 1. Une isométrie conserve la norme : chaque copie de la courbe reste dans la boule.
