@@ -47,6 +47,13 @@ directement que, pour tout point d'un lobe, l'un de quatre points du huit est à
 au plus 11/27 : le point du bord à la verticale, le croisement, la pointe ou le point de
 contact (1/3, 2√2/9).
 
+### Boule pulsante à phase 90° : seuil ρ = 2
+
+Dans [`Obrey/Phase90.lean`](Obrey/Phase90.lean) : à phase 90°, le rayon vaut `ρ (1 - x)/2`
+au point `(x, y)` du huit. Le théorème `ObreyPhase90.seuil_phase90` montre que les disques
+recouvrent les deux lobes **si et seulement si ρ ≥ 2**. Pour ρ < 2, le point `(1 - (2 - ρ)/16, 0)`
+du lobe droit reste libre. Le premier seuil r∗ ≃ 0,5196 (lobe gauche) n'est pas encore formalisé.
+
 ## Idée de la preuve
 
 1. Une isométrie conserve la norme : chaque copie de la courbe reste dans la boule.
